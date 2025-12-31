@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #0a0a0a, #000);
+  color: white;
+  text-align: center;
+}
+
+section {
+  padding: 30px 15px;
+}
+
+.hidden {
+  display: none;
+}
+
+img {
+  width: 220px;
+  max-width: 90%;
+  border-radius: 20px;
+  margin: 15px 0;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 16px;
+  margin: 10px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.yes { background: #ff69b4; color: black; }
+.no { background: #444; color: white; }
+.back { background: #666; color: white; }
+
+#countdown {
+  font-size: 2rem;
+}
+
+#letter {
+  max-width: 650px;
+  margin: 20px auto;
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* Fireworks */
+.firework {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(20); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COUNTDOWN -->
+<section id="countdownScreen">
+  <h1>counting down to new year 🎆</h1>
+  <div id="countdown"></div>
+</section>
+
+<!-- CHOICE -->
+<section id="choiceScreen" class="hidden">
+  <img src="choice-cat.png" alt="cat">
+  <p>will u accept my new year gift?</p>
+  <button class="yes" onclick="acceptYes()">yes</button>
+  <button class="no" onclick="acceptNo()">no</button>
+</section>
+
+<!-- NO -->
+<section id="noScreen" class="hidden">
+  <p>ok… still happy new year 💔</p>
+  <button class="back" onclick="goBack()">go back</button>
+</section>
+
+<!-- YES / LETTER -->
+<section id="yesScreen" class="hidden">
+  <img src="letter-cat.png" alt="cat">
+  <img src="letter-gift.png" alt="gift">
+  <pre id="letter"></pre>
+</section>
+
+<script>
+/* COUNTDOWN */
+const target = new Date(new Date().getFullYear() + 1, 0, 1);
+const countdownEl = document.getElementById("countdown");
+
+const timer = setInterval(() => {
+  const now = new Date();
+  const diff = target - now;
+
+  if (diff <= 0) {
+    clearInterval(timer);
+    document.getElementById("countdownScreen").classList.add("hidden");
+    fireworks();
+    setTimeout(() => {
+      document.getElementById("choiceScreen").classList.remove("hidden");
+    }, 1500);
+    return;
+  }
+
+  const h = Math.floor(diff / (1000 * 60 * 60));
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+
+  countdownEl.textContent = `${h}h ${m}m ${s}s`;
+}, 1000);
+
+/* FIREWORKS */
+function fireworks() {
+  for (let i = 0; i < 60; i++) {
+    const f = document.createElement("div");
+    f.className = "firework";
+    f.style.left = Math.random() * window.innerWidth + "px";
+    f.style.top = Math.random() * window.innerHeight + "px";
+    f.style.background = `hsl(${Math.random() * 360},100%,60%)`;
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1000);
+  }
+}
+
+/* NAVIGATION */
+function acceptNo() {
+  document.getElementById("choiceScreen").classList.add("hidden");
+  document.getElementById("noScreen").classList.remove("hidden");
+}
+
+function goBack() {
+  document.getElementById("noScreen").classList.add("hidden");
+  document.getElementById("choiceScreen").classList.remove("hidden");
+}
+
+function acceptYes() {
+  document.getElementById("choiceScreen").classList.add("hidden");
+  document.getElementById("yesScreen").classList.remove("hidden");
+  typeLetter();
+}
+
+/* LETTER */
+const text = `
+i dont know where to begin with this but yes being with you is awesomesauce
+you make everything feel warmer lighter and more alive when you are around
+u are like a budew using sunny day 🌱✨
+
+i remember this one time in the canteen we were having lunch
+i got ridiculously excited seeing you catch all of my references
+especially the riverdale and sitcom ones
+i lowkey felt a little embarrassed after you left
+(ofcourse not because u got bored but u had a practical right after)
+cuz i thought i spoke too much
+but that was also the first time i thought damn pearls valid
+
+and ofcourse i did tell you about it when i thought about sending the same 🤑
+it was one of those random dumb thoughts
+but somewhere in that moment it hit me that i had been utterly enchanted by you
+
+u did make the first move initially
+cuz if u hadnt texted first my awkward ass probably
+would never have even started a conversation
+and i m endlessly grateful that u did
+
+i did piss you off alot this year 😭
+but come on u had fun too right
+except the times i crossed a line
+for which i would like to formally apologise 😘
+
+that one time during prelims
+when i came to the library
+and later we were sitting in the canteen
+i ordered cold coffee and told u about my sister freya
+and everything that was going on with her
+i loved how thoughtfully you listened
+and how gently you responded
+
+you never judged me for my hot takes on life
+or my philosophies
+and most importantly i never once felt like i overshared with you
+which for someone like me who yaps alot
+is incredibly rare
+but i never felt that way with u
+
+all the rants u heard
+all the late night calls
+thank you for everything babe
+
+the day u told me that u liked me
+was easily one of the happiest days of my life
+
+delhi
+poptos
+momos
+smoothie
+micro burger
+aamras
+the list just keeps growing
+
+having u by my side as my partner
+romantic one ofcourse
+is more than i could ve asked for
+
+i m not gonna start with caps on
+because doing that and using the 😂 emoji is still 👎
+
+but this year was s tier because of u
+i want the next one to be with u too
+
+Happy New Year, my princess ❤️
+`;
+
+let i = 0;
+function typeLetter() {
+  if (i < text.length) {
+    document.getElementById("letter").textContent += text.charAt(i);
+    i++;
+    setTimeout(typeLetter, 25);
+  }
+}
+</script>
+
+</body>
+</html>
